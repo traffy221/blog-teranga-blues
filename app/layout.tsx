@@ -1,71 +1,82 @@
-import type { Metadata } from "next";
-import { Playfair_Display, Inter } from "next/font/google";
-import Script from "next/script";
-import { GoogleAnalytics } from '@next/third-parties/google';
+import type { Metadata, Viewport } from "next";
+import { Figtree, Source_Serif_4, Young_Serif } from "next/font/google";
 import "./globals.css";
 import CommandPalette from "@/components/CommandPalette";
+import Header from "@/components/layout/Header";
+import Footer from "@/components/layout/Footer";
+import Analytics from "@/components/Analytics";
+import IdentityRedirect from "@/components/IdentityRedirect";
+import { site } from "@/lib/site";
 
-// Google Fonts - Elegant Typography
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
+const titre = Young_Serif({
+  variable: "--font-titre",
+  subsets: ["latin", "latin-ext"],
+  weight: "400",
+  display: "swap",
 });
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+const ui = Figtree({
+  variable: "--font-ui",
+  subsets: ["latin", "latin-ext"],
+  display: "swap",
+});
+const lecture = Source_Serif_4({
+  variable: "--font-lecture",
+  subsets: ["latin", "latin-ext"],
+  style: ["normal", "italic"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Teranga Blues | Réflexions & Société",
-  description: "Réflexions personnelles sur la vie, la société, et les questions qui nous touchent profondément. Un espace de partage inspiré par la teranga - l'hospitalité africaine.",
-  keywords: ["blog", "réflexions", "société", "vie", "philosophie", "teranga", "pensées"],
-  authors: [{ name: "Traffy" }],
-  openGraph: {
-    title: "Teranga Blues",
-    description: "La vie c'est comme un piano... les touches blanches représentent le bonheur, les noires la tristesse.",
-    type: "website",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Téranga Blues : essais et chroniques depuis Dakar",
+    template: "%s | Téranga Blues",
   },
+  description: site.description,
+  authors: [{ name: site.author }],
+  alternates: {
+    types: { "application/rss+xml": [{ url: "/feed.xml", title: site.name }] },
+  },
+  openGraph: { type: "website", locale: "fr_SN", siteName: site.name },
+  twitter: { card: "summary_large_image", creator: "@traffy_c" },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  return (
-    <html lang="fr">
-      <head>
-        {/* Netlify Identity Widget - Required for admin authentication */}
-        <Script
-          src="https://identity.netlify.com/v1/netlify-identity-widget.js"
-          strategy="afterInteractive"
-        />
-      </head>
-      <body
-        className={`${playfair.variable} ${inter.variable} font-sans antialiased`}
-      >
-        {children}
-        <CommandPalette />
-        <GoogleAnalytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS || ''} />
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f6f9f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b2a20" },
+  ],
+};
 
-        {/* Netlify Identity redirect script */}
-        <Script id="netlify-identity-redirect" strategy="afterInteractive">
-          {`
-            if (window.netlifyIdentity) {
-              window.netlifyIdentity.on("init", user => {
-                if (!user) {
-                  window.netlifyIdentity.on("login", () => {
-                    document.location.href = "/admin/";
-                  });
-                }
-              });
-            }
-          `}
-        </Script>
+// Applique le choix du lecteur avant le premier affichage (évite un flash de couleur).
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  return (
+    <html
+      lang="fr"
+      suppressHydrationWarning
+      data-scroll-behavior="smooth"
+      className={`${titre.variable} ${ui.variable} ${lecture.variable}`}
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-svh flex-col">
+        <a
+          href="#contenu"
+          className="key sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:px-5 focus:py-3"
+        >
+          Aller au contenu
+        </a>
+        <Header />
+        <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
+        <Footer />
+        <CommandPalette />
+        <Analytics gaId={process.env.NEXT_PUBLIC_GOOGLE_ANALYTICS} />
+        <IdentityRedirect />
       </body>
     </html>
   );

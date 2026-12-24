@@ -1,102 +1,68 @@
-import { NextRequest, NextResponse } from 'next/server';
-import fs from 'fs';
-import path from 'path';
-import { z } from 'zod';
+import { NextRequest, NextResponse } from "next/server";
+import { z } from "zod";
+import { createCommentForSlug } from "@/lib/comments";
 
-// Validation schema
 const commentSchema = z.object({
-    slug: z.string().min(1).max(100),
-    author: z.string().min(2).max(50),
-    email: z.string().email(),
-    comment: z.string().min(10).max(1000),
-    honeypot: z.string().optional(), // Anti-spam
+  slug: z
+    .string()
+    .min(1, "Article invalide")
+    .max(180)
+    .refine(
+      (val) => !val.includes("..") && !val.includes("/") && !val.includes("\\"),
+      "Identifiant d'article invalide"
+    ),
+  author: z.string().trim().min(2, "Le pseudo doit contenir au moins 2 caractères").max(60),
+  email: z.string().trim().email("Adresse email invalide").max(120),
+  comment: z
+    .string()
+    .trim()
+    .min(10, "Le commentaire doit contenir au moins 10 caractères")
+    .max(1500, "Le commentaire ne peut pas dépasser 1500 caractères"),
+  honeypot: z.string().optional(),
 });
 
-interface Comment {
-    id: string;
-    author: string;
-    email: string;
-    comment: string;
-    date: string;
-    approved: boolean;
-}
-
-interface CommentFile {
-    slug: string;
-    comments: Comment[];
-}
-
-const commentsDirectory = path.join(process.cwd(), 'content/comments');
-
-// Ensure comments directory exists
-if (!fs.existsSync(commentsDirectory)) {
-    fs.mkdirSync(commentsDirectory, { recursive: true });
-}
-
 export async function POST(request: NextRequest) {
-    try {
-        const body = await request.json();
+  try {
+    const body = await request.json();
 
-        // Honeypot check (anti-spam)
-        if (body.honeypot) {
-            return NextResponse.json({ error: 'Spam detected' }, { status: 400 });
-        }
-
-        // Validate input
-        const validatedData = commentSchema.parse(body);
-
-        const { slug, author, email, comment } = validatedData;
-
-        // Generate unique ID
-        const id = `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
-
-        // Create new comment
-        const newComment: Comment = {
-            id,
-            author: author.trim(),
-            email: email.trim().toLowerCase(),
-            comment: comment.trim(),
-            date: new Date().toISOString(),
-            approved: true, // Auto-approve (change to false for moderation)
-        };
-
-        // Read or create comment file
-        const filePath = path.join(commentsDirectory, `${slug}.json`);
-        let commentData: CommentFile;
-
-        if (fs.existsSync(filePath)) {
-            const fileContent = fs.readFileSync(filePath, 'utf-8');
-            commentData = JSON.parse(fileContent);
-        } else {
-            commentData = { slug, comments: [] };
-        }
-
-        // Add new comment
-        commentData.comments.push(newComment);
-
-        // Save to file
-        fs.writeFileSync(filePath, JSON.stringify(commentData, null, 2));
-
-        // Return success (without email)
-        const { email: _, ...publicComment } = newComment;
-
-        return NextResponse.json({
-            success: true,
-            comment: publicComment,
-        });
-
-    } catch (error) {
-        if (error instanceof z.ZodError) {
-            return NextResponse.json(
-                { error: 'Validation error', details: error.issues },
-                { status: 400 }
-            );
-        }
-
-        console.error('Comment submission error:', error);
-        return NextResponse.json(
-            { error: 'Failed to submit comment' },
-            { status: 500 }
-        );
+    if (typeof body?.honeypot === "string" && body.honeypot.trim().length > 0) {
+      return NextResponse.json({ error: "Requête rejetée" }, { status: 400 });
     }
+
+    const validatedData = commentSchema.parse(body);
+
+    await createCommentForSlug({
+      slug: validatedData.slug,
+      author: validatedData.author,
+      email: validatedData.email,
+      comment: validatedData.comment,
+    });
+
+    return NextResponse.json({ success: true, pending: true }, { status: 202 });
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return NextResponse.json(
+        { error: "Données invalides", details: error.issues },
+        { status: 400 }
+      );
+    }
+
+    if (error instanceof Error) {
+      if (error.message === "POST_NOT_FOUND") {
+        return NextResponse.json({ error: "Article introuvable" }, { status: 404 });
+      }
+      if (error.message === "STORAGE_UNCONFIGURED") {
+        return NextResponse.json(
+          { error: "Les commentaires sont fermés pour le moment." },
+          { status: 503 }
+        );
+      }
+    }
+
+    console.error("Comment submission error:", error);
+    return NextResponse.json(
+      { error: "Impossible d'enregistrer le commentaire pour le moment." },
+      { status: 500 }
+    );
+  }
 }

@@ -1,104 +1,61 @@
-'use client';
+"use client";
 
-import { useState, FormEvent } from 'react';
-import { Mail, CheckCircle, AlertCircle, Loader2 } from 'lucide-react';
+import { useState, type FormEvent } from "react";
+import Honeypot from "@/components/form/Honeypot";
+import { sendNetlifyForm } from "@/lib/netlify-forms";
 
 export default function NewsletterForm() {
-    const [email, setEmail] = useState('');
-    const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
-    const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
 
-    const handleSubmit = async (e: FormEvent) => {
-        e.preventDefault();
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    setStatus("sending");
+    try {
+      await sendNetlifyForm("newsletter", form);
+      form.reset();
+      setStatus("success");
+    } catch {
+      setStatus("error");
+    }
+  };
 
-        // Basic email validation
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(email)) {
-            setStatus('error');
-            setMessage('Veuillez entrer une adresse email valide');
-            return;
-        }
-
-        setStatus('loading');
-
-        // Simulate API call (replace with actual newsletter subscription logic)
-        setTimeout(() => {
-            setStatus('success');
-            setMessage('Merci pour votre inscription !');
-            setEmail('');
-
-            // Reset after 3 seconds
-            setTimeout(() => {
-                setStatus('idle');
-                setMessage('');
-            }, 3000);
-        }, 1000);
-    };
-
-    return (
-        <div className="w-full max-w-md">
-            <form onSubmit={handleSubmit} className="space-y-3">
-                <div className="relative">
-                    <div className="absolute inset-0 bg-gradient-to-r from-primary to-secondary rounded-lg opacity-20 blur-sm" />
-                    <div className="relative flex items-center">
-                        <div className="relative flex-1">
-                            <input
-                                type="email"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
-                                placeholder="votre@email.com"
-                                disabled={status === 'loading' || status === 'success'}
-                                className="w-full px-4 py-3 pl-11 bg-input border-2 border-transparent focus:border-primary rounded-lg text-foreground placeholder:text-muted-foreground transition-all outline-none disabled:opacity-50 disabled:cursor-not-allowed"
-                                style={{
-                                    background: 'linear-gradient(#1e293b, #1e293b) padding-box, linear-gradient(135deg, #7c3aed, #06b6d4) border-box',
-                                    border: '2px solid transparent',
-                                }}
-                            />
-                            <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground" />
-                        </div>
-                        <button
-                            type="submit"
-                            disabled={status === 'loading' || status === 'success'}
-                            className="ml-2 px-6 py-3 bg-gradient-to-r from-primary to-secondary text-white rounded-lg font-medium hover:shadow-lg hover:shadow-primary/50 transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
-                        >
-                            {status === 'loading' ? (
-                                <>
-                                    <Loader2 className="w-5 h-5 animate-spin" />
-                                    <span className="hidden sm:inline">Envoi...</span>
-                                </>
-                            ) : status === 'success' ? (
-                                <>
-                                    <CheckCircle className="w-5 h-5" />
-                                    <span className="hidden sm:inline">Inscrit</span>
-                                </>
-                            ) : (
-                                <span>S'inscrire</span>
-                            )}
-                        </button>
-                    </div>
-                </div>
-
-                {/* Status Messages */}
-                {message && (
-                    <div
-                        className={`flex items-center space-x-2 px-4 py-2 rounded-lg animate-fade-in ${status === 'success'
-                                ? 'bg-green-500/10 border border-green-500/30 text-green-400'
-                                : 'bg-red-500/10 border border-red-500/30 text-red-400'
-                            }`}
-                    >
-                        {status === 'success' ? (
-                            <CheckCircle className="w-4 h-4" />
-                        ) : (
-                            <AlertCircle className="w-4 h-4" />
-                        )}
-                        <span className="text-sm">{message}</span>
-                    </div>
-                )}
-            </form>
-
-            <p className="mt-3 text-xs text-muted-foreground">
-                Recevez les dernières réflexions directement dans votre boîte mail.
-            </p>
-        </div>
-    );
+  return (
+    <section className="no-print bg-mangue text-encre">
+      <div className="wrap grid items-end gap-x-16 gap-y-8 py-16 md:py-24 lg:grid-cols-[1.2fr_1fr]">
+        <h2 className="title title-xl max-w-[15ch]">Le prochain texte, par email</h2>
+        <form onSubmit={handleSubmit}>
+          <p className="mb-7 max-w-[40ch] font-serif text-xl leading-relaxed">
+            Traffy publie quand il y a quelque chose à dire. Un message ce jour-là, rien
+            d&apos;autre.
+          </p>
+          <Honeypot name="bot-field" />
+          <label htmlFor="newsletter-email" className="mb-2 block font-semibold">
+            Votre email
+          </label>
+          <div className="flex flex-col gap-4 sm:flex-row">
+            <input
+              id="newsletter-email"
+              type="email"
+              name="email"
+              autoComplete="email"
+              required
+              className="min-h-14 min-w-0 flex-1 rounded-[4px] border-2 border-ebene bg-ivoire px-4 text-lg text-encre focus-visible:outline-ebene"
+            />
+            <button
+              type="submit"
+              disabled={status === "sending"}
+              className="key min-h-14 !bg-ebene !px-7 !text-ivoire [box-shadow:0_4px_0_#a94f1c] focus-visible:outline-ebene"
+            >
+              {status === "sending" ? "Inscription…" : "S'inscrire"}
+            </button>
+          </div>
+          <p aria-live="polite" className="mt-3 min-h-6 font-semibold">
+            {status === "success" && "Inscription enregistrée. À bientôt."}
+            {status === "error" && "L'inscription n'a pas abouti. Réessayez dans un instant."}
+          </p>
+        </form>
+      </div>
+    </section>
+  );
 }

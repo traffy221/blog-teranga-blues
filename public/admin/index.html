@@ -1,31 +1,42 @@
 <!doctype html>
-<html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#14503c" />
+    <title>Écrire | Téranga Blues</title>
+    <link rel="icon" href="/admin/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/admin/polices.css" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <!-- Netlify Identity Widget -->
+    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  </head>
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>Content Manager - #221 Blog</title>
-  <!-- Netlify Identity Widget -->
-  <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
-</head>
+  <body>
+    <!--
+      Decap CMS. Version figée : admin.css s'appuie sur les noms internes de l'interface.
+      Pour changer de version, recalculer « integrity » et revérifier l'habillage.
+    -->
+    <script
+      src="https://unpkg.com/decap-cms@3.20.0/dist/decap-cms.js"
+      integrity="sha384-HwuwUUFG7xQ+KVx/w3JXTR0f8lFB70dK+z1dLpZcbwrE2d8r6b18AxDgX4iuUl12"
+      crossorigin="anonymous"
+    ></script>
+    <script src="/admin/apercu.js"></script>
 
-<body>
-  <!-- Decap CMS -->
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
-
-  <!-- Auto-redirect after login -->
-  <script>
-    if (window.netlifyIdentity) {
-      window.netlifyIdentity.on("init", user => {
-        if (!user) {
-          window.netlifyIdentity.on("login", () => {
-            document.location.href = "/admin/";
-          });
-        }
-      });
-    }
-  </script>
-</body>
-
+    <!-- Auto-redirect after login -->
+    <script>
+      if (window.netlifyIdentity) {
+        window.netlifyIdentity.setLocale("fr");
+        window.netlifyIdentity.on("init", (user) => {
+          if (!user) {
+            window.netlifyIdentity.on("login", () => {
+              document.location.href = "/admin/";
+            });
+          }
+        });
+      }
+    </script>
+  </body>
 </html>

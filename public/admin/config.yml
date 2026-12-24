@@ -2,133 +2,116 @@ backend:
   name: git-gateway
   branch: main
 
+# Interface
+locale: fr
+site_url: https://terangablues.netlify.app
+display_url: https://terangablues.netlify.app
+logo:
+  src: /admin/logo.svg
+  show_in_header: true
+
 # Configuration de téléchargement des médias
 media_folder: "public/images/uploads"
 public_folder: "/images/uploads"
 
-# Collections de contenu
+# Adresses sans accents pour les nouveaux articles
+slug:
+  encoding: "ascii"
+  clean_accents: true
+
+# Les commentaires se modèrent dans Supabase (voir supabase/comments.sql)
+
+# Collections de contenu. L'aperçu en direct se trouve dans apercu.js.
 collections:
   - name: "blog"
-    label: "📝 Articles de Blog"
-    label_singular: "Article"
+    label: "Textes"
+    label_singular: "Texte"
     folder: "content/posts"
     create: true
     slug: "{{slug}}"
+    preview_path: "blog/{{slug}}"
     extension: "mdx"
     format: "frontmatter"
+    summary: "{{title}}, {{date | date('DD/MM/YYYY')}}"
+    sortable_fields: ["date", "title"]
+    view_filters:
+      - { label: "Brouillons", field: "draft", pattern: true }
     editor:
-      preview: false
+      preview: true
     fields:
       - label: "Titre"
         name: "title"
         widget: "string"
-        hint: "Le titre principal de votre article"
-      
+
+      - label: "Texte"
+        name: "body"
+        widget: "markdown"
+        hint: "L'aperçu montre le résultat pendant que vous écrivez"
+
+      - label: "Résumé"
+        name: "excerpt"
+        widget: "text"
+        hint: "Deux ou trois phrases, entre 50 et 300 caractères"
+        pattern: ['^[\s\S]{50,300}$', "Le résumé doit contenir entre 50 et 300 caractères"]
+
+      - label: "Rubrique"
+        name: "category"
+        widget: "select"
+        options: ["Réflexions", "Société", "Philosophie", "Humanité", "Culture", "Jeunesse"]
+        default: "Réflexions"
+
+      - label: "Tags"
+        name: "tags"
+        widget: "list"
+        hint: "Entre 1 et 10 thèmes séparés par des virgules : amour, jeunesse, Dakar"
+        min: 1
+        max: 10
+
+      - label: "Phrase forte"
+        name: "citation"
+        widget: "string"
+        required: false
+        hint: "Une phrase courte de l'article, affichée en grand sur l'accueil"
+
+      - label: "Image de couverture"
+        name: "coverImage"
+        widget: "image"
+        required: false
+        hint: "Sans image, le site affiche la photo du piano"
+
+      - label: "Description de l'image"
+        name: "altImage"
+        widget: "string"
+        required: false
+        hint: "Pour les personnes qui ne voient pas l'image"
+
+      - label: "Crédit photo"
+        name: "creditImage"
+        widget: "string"
+        required: false
+        hint: "Auteur et licence, si la photo n'est pas de vous"
+
+      - label: "Lien du crédit photo"
+        name: "creditImageUrl"
+        widget: "string"
+        required: false
+
       - label: "Date de publication"
         name: "date"
         widget: "datetime"
         format: "YYYY-MM-DD"
         date_format: "DD/MM/YYYY"
         time_format: false
-        default: ""
-      
+        default: "{{now}}"
+
       - label: "Auteur"
         name: "author"
         widget: "string"
         default: "Traffy"
-        hint: "Nom de l'auteur de l'article"
-      
-      - label: "Résumé"
-        name: "excerpt"
-        widget: "text"
-        hint: "Un court résumé de l'article (2-3 phrases)"
-        pattern: ['^.{50,300}$', "Le résumé doit contenir entre 50 et 300 caractères"]
-      
-      - label: "Catégorie"
-        name: "category"
-        widget: "select"
-        options:
-          - { label: "💭 Réflexions", value: "Réflexions" }
-          - { label: "🌍 Société", value: "Société" }
-          - { label: "🧠 Philosophie", value: "Philosophie" }
-          - { label: "❤️ Humanité", value: "Humanité" }
-          - { label: "🎨 Culture", value: "Culture" }
-          - { label: "🚀 Jeunesse", value: "Jeunesse" }
-        default: "Réflexions"
-      
-      - label: "Tags"
-        name: "tags"
-        widget: "list"
-        hint: "Ajoutez des tags pertinents (ex: amour, société, jeunesse)"
-        min: 1
-        max: 10
-        field:
-          label: Tag
-          name: tag
-          widget: string
-      
-      - label: "Temps de lecture"
-        name: "readingTime"
-        widget: "string"
-        default: "5 min"
-        hint: "Estimez le temps de lecture (ex: 5 min, 10 min)"
-        pattern: ['^[0-9]+ min$', "Format: X min (ex: 5 min)"]
-      
-      - label: "Image de couverture"
-        name: "coverImage"
-        widget: "image"
-        required: false
-        hint: "Image principale de l'article (optionnel)"
-      
-      - label: "Contenu"
-        name: "body"
-        widget: "markdown"
-        hint: "Écrivez votre article en Markdown"
 
-  # Gestion des Commentaires
-  - name: "comments"
-    label: "💬 Commentaires"
-    label_singular: "Commentaire"
-    folder: "content/comments"
-    create: false
-    extension: "json"
-    format: "json"
-    editor:
-      preview: false
-    fields:
-      - label: "Slug de l'article"
-        name: "slug"
-        widget: "string"
-        hint: "L'article auquel ces commentaires appartiennent"
-      
-      - label: "Liste des commentaires"
-        name: "comments"
-        widget: "list"
-        summary: "{{fields.author}} - {{fields.date}}"
-        fields:
-          - label: "ID"
-            name: "id"
-            widget: "string"
-            hint: "ID unique du commentaire"
-          
-          - label: "Auteur"
-            name: "author"
-            widget: "string"
-          
-          - label: "Email"
-            name: "email"
-            widget: "string"
-            hint: "Visible seulement pour l'admin"
-          
-          - label: "Commentaire"
-            name: "comment"
-            widget: "text"
-          
-          - label: "Date"
-            name: "date"
-            widget: "datetime"
-          
-          - label: "Approuvé"
-            name: "approved"
-            widget: "boolean"
-            default: true
+      - label: "Brouillon"
+        name: "draft"
+        widget: "boolean"
+        default: false
+        required: false
+        hint: "Activé : le texte est enregistré mais n'apparaît pas sur le site"

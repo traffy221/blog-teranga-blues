@@ -1,0 +1,431 @@
+/*
+ * Habillage de Decap CMS aux couleurs du blog.
+ * Decap nomme ses éléments (« -AppHeader », « -PublishButton »...) : on s'y accroche,
+ * d'où la version figée dans index.html. « body » en tête passe devant ses propres styles.
+ */
+:root {
+  color-scheme: light;
+}
+body {
+  background: var(--paper) !important;
+  color: var(--encre);
+}
+body,
+body :is(button, input, textarea, select, h1, h2, h3, label, a, p, span, li) {
+  font-family: var(--font-ui);
+}
+body :focus-visible {
+  outline: 3px solid var(--vert);
+  outline-offset: 2px;
+}
+body ::selection {
+  background: var(--mangue);
+  color: var(--encre);
+}
+
+/* ---------- Connexion ---------- */
+body [class*="-StyledAuthenticationPage"] {
+  position: relative;
+  height: 100vh;
+  padding-bottom: 72px;
+  background:
+    var(--frise) left bottom / auto 72px repeat-x,
+    linear-gradient(rgb(20 80 60 / 0.72), rgb(20 80 60 / 0.92)),
+    url("/images/dakar-twilight-pirogue.jpg") center / cover var(--vert);
+  color: var(--ivoire);
+}
+
+/* Le logo et le nom du blog remplacent ceux de Decap */
+body
+  [class*="-StyledAuthenticationPage"]
+  :is([class*="-PageLogoIcon"], [class*="-CustomIconWrapper"]) {
+  display: block;
+  width: auto;
+  height: auto;
+  margin: 0 0 1.5rem;
+}
+body
+  [class*="-StyledAuthenticationPage"]
+  :is([class*="-PageLogoIcon"], [class*="-CustomIconWrapper"])
+  > * {
+  display: none;
+}
+body
+  [class*="-StyledAuthenticationPage"]
+  :is([class*="-PageLogoIcon"], [class*="-CustomIconWrapper"])::before {
+  content: "Téranga Blues";
+  display: block;
+  padding-top: 88px;
+  background: url("/admin/logo.svg") center top / 72px no-repeat;
+  font: 400 clamp(2.5rem, 7vw, 4.5rem) / 1.2 var(--font-titre);
+  letter-spacing: -0.02em;
+  text-align: center;
+}
+body [class*="-StyledAuthenticationPage"] [class*="-LoginButton"] {
+  height: auto;
+  padding: 0.75rem 1.75rem;
+  font-size: 1.0625rem;
+}
+body [class*="-StyledAuthenticationPage"] :is(a, a p, a svg, p) {
+  color: var(--ivoire);
+}
+
+/* ---------- Boutons : des touches ---------- */
+body
+  :is(
+    [class*="-LoginButton"],
+    [class*="-AppHeaderQuickNewButton"],
+    [class*="-CollectionTopNewButton"],
+    [class*="-PublishButton"],
+    [class*="-PublishedToolbarButton"],
+    [class*="-SaveButton"],
+    [class*="-InsertButton"],
+    [class*="-UploadButton"]
+  ) {
+  border-radius: 2px 2px 8px 8px;
+  background-color: var(--mangue);
+  color: var(--encre);
+  box-shadow: 0 4px 0 #a94f1c;
+  font-weight: 650;
+  transition:
+    translate 90ms ease-out,
+    box-shadow 90ms ease-out;
+}
+body
+  :is(
+    [class*="-LoginButton"],
+    [class*="-AppHeaderQuickNewButton"],
+    [class*="-CollectionTopNewButton"],
+    [class*="-PublishButton"],
+    [class*="-PublishedToolbarButton"]
+  ):is(:hover, :focus) {
+  background-color: var(--mangue);
+  color: var(--encre);
+  translate: 0 1px;
+  box-shadow: 0 3px 0 #a94f1c;
+}
+
+/* ---------- En-tête ---------- */
+body header[class*="-AppHeader"] {
+  background: var(--vert);
+  box-shadow: none;
+}
+body [class*="-AppHeaderContent"] :is([class*="-AppHeaderButton"], [class*="-AppHeaderLink"]) {
+  color: var(--ivoire);
+}
+body [class*="-AppHeaderButton"]:is(:hover, :focus, .header-link-active) {
+  color: var(--ivoire);
+  text-decoration: underline;
+  text-decoration-color: var(--mangue);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+body [class*="-AppHeaderButton"] svg {
+  color: var(--mangue);
+}
+
+/* ---------- Listes ---------- */
+body
+  :is(
+    [class*="-SidebarContainer"],
+    [class*="-CollectionTopContainer"],
+    [class*="-ListCard-"],
+    [class*="-GridCard-"]
+  ) {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  box-shadow: none;
+}
+body :is([class*="-CollectionTopHeading"], [class*="-SidebarHeading"]) {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  color: var(--encre);
+}
+body [class*="-CollectionTopHeading"] {
+  font-size: 1.75rem;
+}
+body [class*="-SidebarNavLink"] {
+  border-left-width: 4px;
+  color: var(--encre);
+}
+body [class*="-SidebarNavLink"]:is(:hover, .sidebar-active) {
+  border-left-color: var(--mangue);
+  background: #e6efea;
+  color: var(--vert);
+}
+body :is([class*="-ViewControlsButton"], [class*="-ControlButton"]) {
+  color: var(--vert);
+}
+body [class*="-SearchInput"] {
+  border: 1px solid #74857d;
+  border-radius: 4px;
+  background: var(--raised);
+  color: var(--encre);
+}
+body [class*="-ListCardTitle"] {
+  font-family: var(--font-titre);
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--encre);
+}
+body [class*="-CardHeading"] {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  color: var(--encre);
+}
+body [class*="-ListCard"] a:hover {
+  background: #e6efea;
+}
+body [class*="-DropdownList"] {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+body [class*="-DropdownItem"],
+body [class*="-StyledMenuItem"] {
+  color: var(--encre);
+}
+body [class*="-DropdownItem"]:is(:hover, :focus),
+body [class*="-StyledMenuItem"]:is(:hover, :focus) {
+  background: #e6efea;
+  color: var(--vert);
+}
+
+/* ---------- Écriture ---------- */
+body [class*="-EditorContainer"] > [class*="-ToolbarContainer"] {
+  background: var(--vert);
+  box-shadow: none;
+}
+body
+  [class*="-EditorContainer"]
+  > [class*="-ToolbarContainer"]
+  :is(
+    [class*="-BackArrow"],
+    [class*="-BackCollection"],
+    [class*="-BackStatus"],
+    [class*="-AppHeaderSiteLink"],
+    [class*="-PreviewLink"],
+    [class*="-RefreshPreviewButton"],
+    [class*="-PreviewLink"] span
+  ) {
+  color: var(--ivoire);
+}
+body [class*="-ToolbarSectionBackLink"]:is(:hover, :focus) {
+  background: rgb(252 252 248 / 0.12);
+}
+body [class*="-ToolbarContainer"] [class*="-toolbarSection"] {
+  border-color: rgb(252 252 248 / 0.25);
+}
+body [class*="-BackStatus"] {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  text-transform: none;
+}
+body [class*="-BackStatusChanged"] {
+  color: #ffc4a1;
+}
+/* Supprimer reste discret : l'action principale est Publier */
+body [class*="-EditorContainer"] [class*="-DeleteButton"] {
+  border: 1.5px solid rgb(252 252 248 / 0.6);
+  border-radius: 2px 2px 8px 8px;
+  background: transparent;
+  color: var(--ivoire);
+}
+body [class*="-EditorContainer"] [class*="-DeleteButton"]:is(:hover, :focus) {
+  background: var(--ivoire);
+  color: var(--erreur);
+}
+
+/* Champs : une étiquette lisible, un seul cadre */
+body [class*="-ControlPaneContainer"] {
+  background: var(--paper);
+}
+body [class*="-FieldLabel"] {
+  padding: 0 0 0.35rem;
+  background: none;
+  color: var(--encre);
+  font-size: 0.9375rem;
+  font-weight: 650;
+  letter-spacing: 0;
+  text-transform: none;
+}
+body [class*="-FieldLabel"]::before,
+body [class*="-FieldLabel"]::after {
+  display: none;
+}
+body [class*="-FieldLabel"] span {
+  color: var(--soft);
+  font-weight: 400;
+}
+body
+  [class*="-ControlContainer"]
+  > :is(
+    input,
+    textarea,
+    div:not([class*="-ControlTopbar"], [class*="-container"], .cms-editor-visual, .cms-editor-raw)
+  ) {
+  border: 1px solid #74857d;
+  border-radius: 4px;
+  color: var(--encre);
+  font-size: 1.0625rem;
+}
+body [class*="-ControlContainer"] > :is(input, textarea):focus {
+  border-color: var(--vert);
+  box-shadow: 0 0 0 2px var(--vert);
+  outline: 0;
+}
+body [class*="-ControlHint"] {
+  color: var(--soft);
+  font-size: 0.875rem;
+}
+body [class*="-ControlErrorsList"] {
+  color: var(--erreur);
+}
+body input[id^="title-field"] {
+  font-family: var(--font-titre);
+  font-size: 1.75rem;
+  line-height: 1.2;
+}
+body textarea[id^="excerpt-field"] {
+  font-family: var(--font-lecture);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+
+/* Éditeur du texte : la police de lecture du blog */
+body [class*="-EditorControlBar"] [class*="-ToolbarContainer"] {
+  border: 1px solid #74857d;
+  border-bottom: 0;
+  border-radius: 4px 4px 0 0;
+  background: #e6efea;
+  box-shadow: none;
+}
+body [class*="-StyledToolbarButton"] {
+  color: var(--encre);
+}
+body [class*="-StyledToolbarButton"]:is(:hover, :focus) {
+  color: #a94f1c;
+}
+body [class*="-ToolbarToggleLabel"] {
+  color: var(--vert);
+}
+body [data-slate-editor] {
+  font-size: 1.1875rem;
+}
+body [data-slate-editor] :is(p, li, blockquote, span) {
+  font-family: var(--font-lecture);
+  color: var(--encre);
+  line-height: 1.7;
+}
+body [data-slate-editor] :is(h1, h2, h3, h4) :is(span),
+body [data-slate-editor] :is(h1, h2, h3, h4) {
+  font-family: var(--font-titre);
+  font-weight: 400;
+  line-height: 1.2;
+}
+body [class*="-ToggleBackground"] {
+  background-color: #74857d;
+}
+body [class*="-StyledToggle"][aria-checked="true"] [class*="-ToggleBackground"],
+body [class*="-ToolbarToggle"] [class*="-ToggleBackground"] {
+  background-color: var(--vert);
+}
+body [class*="-FileWidgetButton"]:not([class*="Remove"]) {
+  background: #e6efea;
+  color: var(--vert);
+}
+body [class*="-FileWidgetButtonRemove"] {
+  background: #fbe9e7;
+  color: var(--erreur);
+}
+body [class*="-ViewControls"] [class*="-EditorToggle"] {
+  color: var(--vert);
+}
+body [class*="-ControlErrorsList"] li {
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-transform: none;
+}
+
+/* Le crédit Decap se superposait au clavier de la page de connexion */
+body [class*="-NetlifyCreditIcon"] {
+  display: none;
+}
+
+/* ---------- Téléphone : le formulaire, puis l'aperçu en dessous ---------- */
+@media (max-width: 799px) {
+  body [class*="-EditorContainer"],
+  body [class*="-EditorContainer"] > [class*="-ToolbarContainer"] {
+    width: 100%;
+    min-width: 0;
+  }
+  body
+    [class*="-EditorContainer"]
+    > [class*="-ToolbarContainer"]
+    :is(
+      [class*="-BackCollection"],
+      [class*="-AppHeaderSiteLink"],
+      [class*="-ToolbarSubSectionLast"]
+    ),
+  body [class*="-EditorContainer"] [class*="-ViewControls"],
+  body [class*="-StyledSplitPane"] > .Resizer {
+    display: none;
+  }
+  body [class*="-ToolbarSectionBackLink"] {
+    padding-inline: 0.5rem;
+  }
+  body [class*="-ToolbarSectionBackLink"] [class*="-BackStatus"] {
+    max-width: 6rem;
+    line-height: 1.2;
+    white-space: normal;
+  }
+  body [class*="-ToolbarSectionMain"] {
+    padding-inline: 0.5rem;
+  }
+  body [class*="-StyledSplitPane"] {
+    flex-direction: column !important;
+    overflow: auto !important;
+  }
+  body [class*="-StyledSplitPane"] > .Pane {
+    flex: none !important;
+    width: 100% !important;
+  }
+  body [class*="-StyledSplitPane"] > .Pane1 > div {
+    height: auto;
+    overflow: visible;
+  }
+  body [class*="-StyledSplitPane"] > .Pane2 {
+    height: 85vh !important;
+    border-top: 8px solid var(--mangue);
+  }
+}
+
+@media (max-width: 799px) {
+  body [class*="-StyledSplitPane"] {
+    background: var(--paper);
+  }
+  body [class*="-StyledSplitPane"] > .Pane1,
+  body [class*="-StyledSplitPane"] > .Pane1 [class*="-ControlPaneContainer"] {
+    height: auto !important;
+    overflow: visible;
+  }
+  body [class*="-EditorContainer"] [class*="-ToolbarSectionMeta"] {
+    display: none;
+  }
+  body [class*="-ToolbarSectionBackLink"] [class*="-BackArrow"] {
+    margin-right: 0.4rem;
+  }
+  body [class*="-EditorContainer"] [class*="-DeleteButton"] {
+    margin: 0;
+    padding-inline: 0.6rem;
+  }
+  body [class*="-ToolbarSectionMain"] [class*="-ToolbarDropdown"] {
+    margin-inline: 0 0.5rem;
+  }
+  /* Barre de mise en forme : les outils sur une ligne, le choix du mode dessous */
+  body [class*="-EditorControlBar"] [class*="-ToolbarContainer"] {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.5rem;
+  }
+}

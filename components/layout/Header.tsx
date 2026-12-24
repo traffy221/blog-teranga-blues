@@ -1,136 +1,60 @@
-'use client';
+"use client";
 
-import Link from 'next/link';
-import { Search, Menu, X } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Search } from "lucide-react";
+import Logo from "@/components/Logo";
+import ThemeToggle from "@/components/ThemeToggle";
+
+const navLinks = [
+  { href: "/blog", label: "Textes" },
+  { href: "/categories", label: "Rubriques" },
+  { href: "/about", label: "À propos" },
+];
 
 export default function Header() {
-    const [isScrolled, setIsScrolled] = useState(false);
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
-    useEffect(() => {
-        const handleScroll = () => {
-            setIsScrolled(window.scrollY > 20);
-        };
+  return (
+    <header className="site sticky top-0 z-50 border-b border-line bg-paper">
+      <div className="wrap flex flex-wrap items-center justify-between gap-x-8">
+        <Link href="/" className="flex min-h-14 items-center gap-3">
+          <Logo className="h-7 w-auto" />
+          <span className="font-display text-lg tracking-tight">Téranga Blues</span>
+        </Link>
 
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
-    return (
-        <header
-            className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled
-                ? 'glass-effect border-b border-border'
-                : 'bg-transparent'
-                }`}
+        <nav
+          aria-label="Navigation principale"
+          className="order-last -mx-3 flex w-[calc(100%+1.5rem)] md:order-none md:mx-0 md:ml-auto md:w-auto"
         >
-            <nav className="container mx-auto px-6 py-5">
-                <div className="flex items-center justify-between">
-                    {/* Logo with Golden Gradient */}
-                    <Link href="/" className="group flex items-center space-x-2">
-                        <span className="text-3xl font-serif font-bold bg-gradient-to-r from-primary via-secondary to-accent bg-clip-text text-transparent animate-gradient-shift relative">
-                            #221
-                            <span className="absolute inset-0 blur-xl bg-gradient-to-r from-primary/30 via-secondary/30 to-accent/30 animate-glow-pulse -z-10" />
-                        </span>
-                    </Link>
+          {navLinks.map((item) => {
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className="flex min-h-11 items-center border-b-4 border-transparent px-3 pt-1 font-semibold hover:border-line aria-[current=page]:border-mangue md:min-h-14"
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
 
-                    {/* Desktop Navigation */}
-                    <div className="hidden md:flex items-center space-x-10">
-                        <Link
-                            href="/blog"
-                            className="text-foreground/80 hover:text-primary transition-all duration-400 text-sm font-medium relative group"
-                        >
-                            Articles
-                            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent group-hover:w-full transition-all duration-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-                        </Link>
-                        <Link
-                            href="/about"
-                            className="text-foreground/80 hover:text-primary transition-all duration-400 text-sm font-medium relative group"
-                        >
-                            À Propos
-                            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent group-hover:w-full transition-all duration-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-                        </Link>
-                        <Link
-                            href="/categories"
-                            className="text-foreground/80 hover:text-primary transition-all duration-400 text-sm font-medium relative group"
-                        >
-                            Catégories
-                            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent group-hover:w-full transition-all duration-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-                        </Link>
-                        <a
-                            href="https://traffy-portfolio.netlify.app"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-foreground/80 hover:text-primary transition-all duration-400 text-sm font-medium relative group"
-                        >
-                            Mon Portfolio
-                            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent group-hover:w-full transition-all duration-400 shadow-[0_0_8px_rgba(251,191,36,0.6)]" />
-                        </a>
-                    </div>
-
-                    {/* Search Icon with Glow */}
-                    <button
-                        className="hidden md:block p-2.5 rounded-full hover:bg-primary/10 transition-all duration-300 hover:glow-gold group"
-                        aria-label="Rechercher"
-                    >
-                        <Search className="w-5 h-5 text-foreground/60 group-hover:text-primary transition-colors" />
-                    </button>
-
-                    {/* Mobile Menu Toggle */}
-                    <button
-                        className="md:hidden p-2"
-                        onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                        aria-label="Menu"
-                    >
-                        {isMobileMenuOpen ? (
-                            <X className="w-6 h-6 text-foreground" />
-                        ) : (
-                            <Menu className="w-6 h-6 text-foreground" />
-                        )}
-                    </button>
-                </div>
-
-                {/* Mobile Menu with Glassmorphism */}
-                {isMobileMenuOpen && (
-                    <div className="md:hidden mt-6 pb-6 space-y-4 animate-fade-in glass-effect rounded-xl p-4">
-                        <Link
-                            href="/blog"
-                            className="block py-2 text-foreground/70 hover:text-primary transition-all duration-300"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            Articles
-                        </Link>
-                        <Link
-                            href="/about"
-                            className="block py-2 text-foreground/70 hover:text-primary transition-all duration-300"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            À Propos
-                        </Link>
-                        <Link
-                            href="/categories"
-                            className="block py-2 text-foreground/70 hover:text-primary transition-all duration-300"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            Catégories
-                        </Link>
-                        <a
-                            href="https://traffy-portfolio.netlify.app"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="block py-2 text-foreground/70 hover:text-primary transition-all duration-300"
-                            onClick={() => setIsMobileMenuOpen(false)}
-                        >
-                            Mon Portfolio
-                        </a>
-                    </div>
-                )}
-            </nav>
-
-            {/* Gradient Divider */}
-            {isScrolled && (
-                <div className="h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
-            )}
-        </header>
-    );
+        <div className="-mr-2 flex items-center">
+          <button
+            type="button"
+            onClick={() => window.dispatchEvent(new CustomEvent("open-command-palette"))}
+            className="inline-flex size-11 items-center justify-center rounded-sm hover:bg-raised"
+            aria-label="Rechercher"
+            aria-keyshortcuts="Control+K Meta+K"
+          >
+            <Search className="size-5" aria-hidden="true" />
+          </button>
+          <ThemeToggle />
+        </div>
+      </div>
+    </header>
+  );
 }
