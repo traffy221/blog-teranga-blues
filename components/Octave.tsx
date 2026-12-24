@@ -253,7 +253,7 @@ export default function Octave({
   return (
     <section className="heros">
       <div className="ciel">
-        {photo}
+        <div className="photo">{photo}</div>
         {touche && (
           <div
             key={coups}
@@ -262,28 +262,28 @@ export default function Octave({
             style={{ "--x": `${position(touche)}%` } as CSSProperties}
           />
         )}
-        <div className="wrap relative flex flex-1 flex-col justify-between gap-8 py-8 md:py-12">
+        <div className="wrap texte relative flex flex-1 flex-col justify-between gap-6 py-8">
           <div className="grid">
             <h1
-              className={`title title-lg max-w-[23ch] transition-opacity duration-300 [grid-area:1/1] ${touche ? "opacity-0" : ""}`}
+              className={`title title-lg text-touche max-w-[23ch] transition-opacity duration-300 [grid-area:1/1] ${touche ? "opacity-0" : ""}`}
             >
               {titre}
             </h1>
             <p aria-live={morceau ? "off" : "polite"} className="[grid-area:1/1]">
               {touche && !morceau && (
                 <span key={touche.theme} className="phrase title title-lg block max-w-[23ch]">
-                  <span className="block text-mangue">{touche.theme}</span>
+                  <span className="block text-accent-ink">{touche.theme}</span>
                   {touche.fragment}
                 </span>
               )}
               {touche && morceau && (
-                <span className="title title-xl block text-mangue">{touche.theme}</span>
+                <span className="title title-xl block text-accent-ink">{touche.theme}</span>
               )}
             </p>
           </div>
           <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-5">
             {children}
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-4">
               <button type="button" onClick={jouerBlues} className="bouton-ciel">
                 {morceau ? (
                   <Square className="size-4" aria-hidden="true" />
@@ -295,7 +295,7 @@ export default function Octave({
               <button
                 type="button"
                 onClick={() => setSon((v) => !v)}
-                className="bouton-ciel !px-3"
+                className="bouton-ciel min-w-11 justify-center"
                 aria-label={son ? "Couper le son du piano" : "Activer le son du piano"}
               >
                 {son ? <Volume2 className="size-5" /> : <VolumeX className="size-5" />}

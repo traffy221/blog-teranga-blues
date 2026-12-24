@@ -40,12 +40,12 @@ export default function NewsletterForm() {
               name="email"
               autoComplete="email"
               required
-              className="min-h-14 min-w-0 flex-1 rounded-[4px] border-2 border-ebene bg-ivoire px-4 text-lg text-encre focus-visible:outline-ebene"
+              className="min-h-14 min-w-0 flex-1 border-2 border-encre bg-ivoire px-4 text-lg text-encre focus-visible:outline-ebene"
             />
             <button
               type="submit"
               disabled={status === "sending"}
-              className="key min-h-14 !bg-ebene !px-7 !text-ivoire [box-shadow:0_4px_0_#a94f1c] focus-visible:outline-ebene"
+              className="key min-h-14 !bg-encre !px-7 !text-ivoire hover:!bg-ivoire hover:!text-encre focus-visible:outline-ebene"
             >
               {status === "sending" ? "Inscription…" : "S'inscrire"}
             </button>

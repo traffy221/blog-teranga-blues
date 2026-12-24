@@ -67,8 +67,8 @@ export default function AboutPage() {
         <h2 id="nom" className="sr-only">
           D&apos;où vient le nom
         </h2>
-        <div className="bg-ivoire px-[clamp(1.25rem,4vw,4.5rem)] py-14 text-encre md:py-24">
-          <h3 className="title title-xl">Téranga</h3>
+        <div className="border-y border-line px-[clamp(1.25rem,4vw,4.5rem)] py-14 md:py-24">
+          <h3 className="title title-xl text-touche">Téranga</h3>
           <p className="mt-5 max-w-[42ch] font-serif text-xl leading-relaxed">
             L&apos;hospitalité, en wolof. Accueillir l&apos;autre, l&apos;écouter, lui faire une
             place. Sept lettres, comme les sept touches blanches d&apos;une octave.

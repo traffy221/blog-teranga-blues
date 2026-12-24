@@ -3,10 +3,8 @@
 import { useEffect } from "react";
 import { Moon, Sun } from "lucide-react";
 
-type Theme = "light" | "dark";
-
-function apply(theme: Theme | null) {
-  if (theme) document.documentElement.dataset.theme = theme;
+function apply(sombre: boolean) {
+  if (sombre) document.documentElement.dataset.theme = "dark";
   else delete document.documentElement.dataset.theme;
 }
 
@@ -14,21 +12,17 @@ export default function ThemeToggle() {
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== "theme") return;
-      apply(e.newValue === "light" || e.newValue === "dark" ? e.newValue : null);
+      apply(e.newValue === "dark");
     };
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
   }, []);
 
   const toggle = () => {
-    const system: Theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const current = (document.documentElement.dataset.theme as Theme | undefined) ?? system;
-    const target: Theme = current === "dark" ? "light" : "dark";
-    // Revenir au réglage du système efface le choix au lieu de le figer.
-    const override = target === system ? null : target;
-    apply(override);
+    const sombre = document.documentElement.dataset.theme !== "dark";
+    apply(sombre);
     try {
-      if (override) localStorage.setItem("theme", override);
+      if (sombre) localStorage.setItem("theme", "dark");
       else localStorage.removeItem("theme");
     } catch {
       // stockage indisponible : le choix vaut pour cette page

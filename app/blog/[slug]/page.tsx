@@ -76,7 +76,7 @@ export default async function BlogPostPage({ params }: Props) {
           </p>
         </PageHeader>
 
-        <figure className="wrap relative -mt-20 md:-mt-36">
+        <figure className="wrap">
           <Cover
             src={post.coverImage || "/images/dakar-blues-piano.jpg"}
             sizes="(max-width: 1280px) 100vw, 1184px"

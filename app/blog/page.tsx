@@ -80,11 +80,11 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
               type="search"
               name="search"
               defaultValue={search}
-              className="field min-w-0 flex-1 !border-transparent"
+              className="field min-w-0 flex-1"
             />
             <button
               type="submit"
-              className="key !bg-mangue !text-encre [box-shadow:0_4px_0_#a94f1c]"
+              className="key"
             >
               Chercher
             </button>

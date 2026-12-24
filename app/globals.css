@@ -1,17 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
-/* Mode « touches noires » : choix du lecteur, sinon réglage du système */
-@custom-variant dark {
-  &:where([data-theme="dark"] *) {
-    @slot;
-  }
-  @media (prefers-color-scheme: dark) {
-    &:where(html:not([data-theme="light"]) *) {
-      @slot;
-    }
-  }
-}
+/* Mode « touches noires » : seulement si le lecteur le choisit. Le site s'ouvre en blanc. */
+@custom-variant dark (&:where([data-theme="dark"] *));
 
 @theme inline {
   --font-sans: var(--font-ui), system-ui, sans-serif;
@@ -29,6 +20,7 @@
   --color-ivoire: var(--ivoire);
   --color-ebene: var(--ebene);
   --color-encre: var(--encre);
+  --color-touche: var(--touche);
   --color-erreur: var(--erreur);
 
   /* Alias utilisés par la palette de recherche (shadcn/cmdk) */
@@ -45,25 +37,22 @@
 
 /* Vert baobab, orange mangue, ivoire et ébène du piano */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   --mangue: #ff8f4f;
   --ivoire: #fcfcf8;
   --ebene: #14503c;
   --encre: #0c1f18;
 
-  --paper: light-dark(#f6f9f7, #0b2a20);
-  --raised: light-dark(#ffffff, #113a2c);
-  --ink: light-dark(#0c1f18, #eef5f1);
-  --soft: light-dark(#4b5f56, #b9cec4);
-  --line: light-dark(#d5e0da, #2c5b49);
+  --paper: light-dark(#ffffff, #141615);
+  --raised: light-dark(#f4f7f5, #1f2321);
+  --ink: light-dark(#0c1f18, #f3f5f3);
+  --soft: light-dark(#4b5f56, #bcc4c0);
+  --line: light-dark(#d9e2dd, #3a403d);
   --accent-ink: light-dark(#14503c, #ff8f4f);
-  --touche: light-dark(#14503c, #eef5f1);
+  --touche: light-dark(#14503c, #f3f5f3);
   --panel: #14503c;
   --erreur: light-dark(#b3261e, #ff9a90);
-}
-:root[data-theme="light"] {
-  color-scheme: light;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -147,45 +136,45 @@
     text-decoration-thickness: 4px;
   }
 
-  /* Boutons : une touche qu'on enfonce */
+  /* Invitation à lire : une phrase soulignée au feutre, pas un bouton */
+  .lire {
+    padding-block: 0.15em 0.3em;
+    background: linear-gradient(var(--mangue), var(--mangue)) 0 100% / 100% 4px no-repeat;
+    font-family: var(--font-titre), sans-serif;
+    font-size: 1.375rem;
+    line-height: 1.3;
+    transition: background-size 200ms ease-out;
+  }
+  .lire:hover {
+    background-size: 100% 100%;
+    color: var(--encre);
+  }
+
+  /* Boutons d'action : un aplat, sans ombre ni arrondi */
   .key {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    min-height: 2.875rem;
-    padding: 0.5rem 1.25rem;
-    border-radius: 2px 2px 8px 8px;
-    font-weight: 650;
-    line-height: 1.2;
+    gap: 0.6rem;
+    min-height: 3rem;
+    padding: 0.5rem 1.4rem;
     background: var(--touche);
     color: var(--paper);
-    box-shadow: 0 4px 0 color-mix(in oklab, var(--touche) 55%, var(--paper));
-    transition:
-      translate 90ms ease-out,
-      box-shadow 90ms ease-out;
+    font-weight: 600;
+    line-height: 1.2;
   }
   .key:hover {
-    translate: 0 1px;
-    box-shadow: 0 3px 0 color-mix(in oklab, var(--touche) 55%, var(--paper));
-  }
-  .key:active,
-  .key[aria-pressed="true"] {
-    translate: 0 4px;
-    box-shadow: 0 0 0 transparent;
+    background: var(--mangue);
+    color: var(--encre);
   }
   .key:disabled {
     opacity: 0.6;
     cursor: progress;
   }
   .key-white {
-    background: var(--raised);
+    border: 1px solid currentColor;
+    background: transparent;
     color: var(--ink);
-    border: 1px solid var(--line);
-    box-shadow: 0 4px 0 var(--line);
-  }
-  .key-white:hover {
-    box-shadow: 0 3px 0 var(--line);
   }
 
   .field {
@@ -214,7 +203,6 @@
     min-height: 2.5rem;
     padding-inline: 0.9rem;
     border: 1px solid var(--line);
-    border-radius: 2px 2px 8px 8px;
     font-size: 0.9375rem;
     font-weight: 550;
   }
@@ -228,32 +216,24 @@
   }
 }
 
-/* ---------- Accueil : l'océan de Dakar, le piano devant ---------- */
+/* ---------- Accueil : le titre sur blanc, l'océan de Dakar à côté, le piano devant ---------- */
 .heros {
   display: flex;
   flex-direction: column;
   min-height: min(calc(100svh - 6.4rem), 62rem);
-  background: var(--ebene);
-  color: var(--ivoire);
 }
 .ciel {
   position: relative;
   isolation: isolate;
   display: flex;
   flex: 1;
+  flex-direction: column;
   overflow: hidden;
 }
-.ciel > img {
+.photo {
+  position: relative;
   z-index: -2;
-}
-.ciel::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, rgb(20 80 60 / 0.9), rgb(20 80 60 / 0.6) 50%, transparent 88%),
-    linear-gradient(transparent 45%, rgb(20 80 60 / 0.88));
+  height: clamp(11rem, 26svh, 16rem);
 }
 /* La lueur qui monte de la touche jouée */
 .lueur {
@@ -262,8 +242,8 @@
   z-index: -1;
   background: radial-gradient(
     ellipse 26% 105% at var(--x) 100%,
-    rgb(255 143 79 / 0.85),
-    rgb(255 143 79 / 0.25) 50%,
+    rgb(255 143 79 / 0.6),
+    rgb(255 143 79 / 0.18) 50%,
     transparent 75%
   );
   transform-origin: 50% 100%;
@@ -292,25 +272,32 @@
 .bouton-ciel {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
   gap: 0.6rem;
-  min-height: 2.875rem;
-  padding: 0.5rem 1.25rem;
-  border: 1.5px solid rgb(252 252 248 / 0.7);
-  border-radius: 2px 2px 8px 8px;
-  background: rgb(20 80 60 / 0.55);
-  font-weight: 650;
+  min-height: 2.75rem;
+  font-weight: 600;
 }
 .bouton-ciel:hover {
-  background: var(--ivoire);
-  color: var(--ebene);
-}
-.heros :focus-visible {
-  outline-color: var(--mangue);
+  text-decoration: underline;
+  text-decoration-color: var(--mangue);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.35em;
 }
 @media (min-width: 48rem) {
   .heros {
     min-height: min(calc(100svh - 3.6rem), 62rem);
+  }
+  .photo {
+    position: absolute;
+    inset: 0 0 0 59%;
+    height: auto;
+  }
+  .heros .texte {
+    padding-right: calc(41% + 2rem);
+  }
+}
+@media (min-width: 80rem) {
+  .heros .texte {
+    padding-right: calc(41vw - (100vw - 80rem) / 2 + 2rem);
   }
 }
 
@@ -327,6 +314,7 @@
 /* Frise de clavier : la même octave, répétée, en lisière des sections */
 .frise {
   height: 40px;
+  border-block: 1.5px solid var(--ebene);
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='168' height='40'%3E%3Cpath fill='%23fcfcf8' d='M0 0h168v40H0z'/%3E%3Cpath stroke='%2314503c' stroke-width='1.5' d='M23.25 0v40M47.25 0v40M71.25 0v40M95.25 0v40M119.25 0v40M143.25 0v40M167.25 0v40'/%3E%3Cpath fill='%2314503c' d='M16.5 0h14v24h-14zM40.5 0h14v24h-14zM88.5 0h14v24h-14zM112.5 0h14v24h-14zM136.5 0h14v24h-14z'/%3E%3C/svg%3E") repeat-x;
 }
 
@@ -419,7 +407,7 @@
     scroll-padding-top: 6rem;
   }
   .octave {
-    height: clamp(15rem, 42svh, 27rem);
+    height: clamp(15rem, 40svh, 27rem);
   }
 }
 @keyframes arpege {
@@ -551,6 +539,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .lire {
+    transition: none;
+  }
   .lueur,
   .phrase {
     animation: none;

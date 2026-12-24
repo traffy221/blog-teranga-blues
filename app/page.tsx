@@ -29,19 +29,16 @@ export default async function HomePage() {
             src="/images/dakar-twilight-pirogue.jpg"
             alt="Une pirogue échouée sur les rochers face à l'océan, au crépuscule"
             fill
-            sizes="100vw"
+            sizes="(max-width: 768px) 100vw, 41vw"
             loading="eager"
             fetchPriority="high"
             className="object-cover object-[72%_78%]"
           />
         }
       >
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-4">
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-4">
           {lead && (
-            <Link
-              href={postPath(lead.slug)}
-              className="key !bg-mangue !text-encre [box-shadow:0_4px_0_#a94f1c]"
-            >
+            <Link href={postPath(lead.slug)} className="lire">
               Lire le dernier texte
             </Link>
           )}
@@ -59,7 +56,7 @@ export default async function HomePage() {
             sizes="(max-width: 1024px) 100vw, 850px"
             className="aspect-[3/2] lg:col-span-8 lg:col-start-1 lg:row-start-1"
           />
-          <div className="relative -mt-10 ml-5 border-t-8 border-mangue bg-raised p-6 sm:ml-16 sm:p-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:-mb-10 lg:ml-0 lg:mt-0 lg:p-12">
+          <div className="relative -mt-10 ml-5 border-t-8 border-mangue bg-paper p-6 sm:ml-16 sm:p-10 lg:col-span-6 lg:col-start-7 lg:row-start-1 lg:-mb-10 lg:ml-0 lg:mt-0 lg:p-12">
             <p className="text-soft">
               Dernier texte, <time dateTime={lead.date}>{formatDateFr(lead.date)}</time>
             </p>
@@ -78,16 +75,16 @@ export default async function HomePage() {
       )}
 
       {cite?.citation && (
-        <section className="group relative isolate flex min-h-[min(85svh,46rem)] items-end overflow-hidden bg-ebene text-ivoire">
+        <section className="group relative isolate flex min-h-[min(85svh,46rem)] items-end overflow-hidden bg-[#111413] text-ivoire">
           {cite.coverImage && (
             <Cover
               src={cite.coverImage}
               sizes="100vw"
-              className="zoom !absolute inset-0 -z-20 !bg-ebene"
+              className="zoom !absolute inset-0 -z-20 !bg-[#111413]"
             />
           )}
           <div
-            className="absolute inset-0 -z-10 bg-gradient-to-t from-ebene via-ebene/55 to-ebene/10"
+            className="absolute inset-0 -z-10 bg-gradient-to-t from-[#111413] via-[#111413]/50 to-transparent"
             aria-hidden="true"
           />
           <figure className="wrap py-12 md:py-20">
@@ -95,10 +92,7 @@ export default async function HomePage() {
               « {cite.citation.replace(/[.\s]+$/, "")} »
             </blockquote>
             <figcaption className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-              <Link
-                href={postPath(cite.slug)}
-                className="key !bg-mangue !text-encre [box-shadow:0_4px_0_#a94f1c] after:absolute after:inset-0"
-              >
+              <Link href={postPath(cite.slug)} className="lire after:absolute after:inset-0">
                 Lire « {cite.title} »
               </Link>
               <span>

@@ -12,7 +12,7 @@ const item = "inline-flex min-h-9 items-center underline-offset-4 hover:underlin
 
 export default function Footer() {
   return (
-    <footer className="site overflow-hidden bg-ebene text-ivoire">
+    <footer className="site overflow-hidden">
       <div className="frise" aria-hidden="true" />
       <div className="wrap grid gap-10 pb-10 pt-14 sm:grid-cols-2 md:grid-cols-[1.8fr_1fr_1fr] md:pt-20">
         <p className="max-w-[34ch] font-serif text-xl italic leading-relaxed sm:col-span-2 md:col-span-1 md:text-2xl md:leading-relaxed">
@@ -45,12 +45,12 @@ export default function Footer() {
         </ul>
       </div>
       <p
-        className="wrap whitespace-nowrap font-display text-[min(13vw,11rem)] leading-[1.25] tracking-[-0.03em]"
+        className="wrap whitespace-nowrap font-display text-[min(13vw,11rem)] leading-[1.25] text-touche tracking-[-0.03em]"
         aria-hidden="true"
       >
         Téranga <span className="text-mangue">Blues</span>
       </p>
-      <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 pb-10 pt-4 text-sm text-[#b9cbc2]">
+      <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 pb-10 pt-4 text-sm text-soft">
         <p>© {new Date().getFullYear()} Papa Daouda Ndiaye, Dakar</p>
         <p className="flex gap-6">
           <Link href="/privacy" className="underline-offset-4 hover:underline">

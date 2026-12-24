@@ -7,7 +7,7 @@ export default function NotFound() {
       <p className="mt-6 max-w-[50ch] font-serif text-xl">
         Le texte a peut-être été déplacé, ou l&apos;adresse contient une erreur.
       </p>
-      <Link href="/blog" className="key mt-8">
+      <Link href="/blog" className="lire mt-8 inline-block">
         Voir tous les textes
       </Link>
     </div>

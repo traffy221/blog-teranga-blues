@@ -70,7 +70,7 @@ body [class*="-StyledAuthenticationPage"] :is(a, a p, a svg, p) {
   color: var(--ivoire);
 }
 
-/* ---------- Boutons : des touches ---------- */
+/* ---------- Boutons : des aplats ---------- */
 body
   :is(
     [class*="-LoginButton"],
@@ -82,14 +82,11 @@ body
     [class*="-InsertButton"],
     [class*="-UploadButton"]
   ) {
-  border-radius: 2px 2px 8px 8px;
+  border-radius: 0;
   background-color: var(--mangue);
   color: var(--encre);
-  box-shadow: 0 4px 0 #a94f1c;
-  font-weight: 650;
-  transition:
-    translate 90ms ease-out,
-    box-shadow 90ms ease-out;
+  box-shadow: none;
+  font-weight: 600;
 }
 body
   :is(
@@ -99,10 +96,9 @@ body
     [class*="-PublishButton"],
     [class*="-PublishedToolbarButton"]
   ):is(:hover, :focus) {
-  background-color: var(--mangue);
+  background-color: var(--ivoire);
   color: var(--encre);
-  translate: 0 1px;
-  box-shadow: 0 3px 0 #a94f1c;
+  box-shadow: none;
 }
 
 /* ---------- En-tête ---------- */
@@ -159,7 +155,7 @@ body :is([class*="-ViewControlsButton"], [class*="-ControlButton"]) {
 body [class*="-SearchInput"] {
   border: 1px solid #74857d;
   border-radius: 4px;
-  background: var(--raised);
+  background: var(--paper);
   color: var(--encre);
 }
 body [class*="-ListCardTitle"] {
@@ -226,7 +222,7 @@ body [class*="-BackStatusChanged"] {
 /* Supprimer reste discret : l'action principale est Publier */
 body [class*="-EditorContainer"] [class*="-DeleteButton"] {
   border: 1.5px solid rgb(252 252 248 / 0.6);
-  border-radius: 2px 2px 8px 8px;
+  border-radius: 0;
   background: transparent;
   color: var(--ivoire);
 }

@@ -20,6 +20,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.15rem 1.5rem;
+  border-bottom: 1px solid var(--line);
   padding-block: 0.7rem;
   font-size: 0.9375rem;
   color: var(--soft);
@@ -39,9 +40,7 @@ body {
 }
 
 .bandeau {
-  padding: clamp(2rem, 6vw, 5rem) 0 clamp(7rem, 17vw, 13rem);
-  background: var(--vert);
-  color: var(--ivoire);
+  padding: clamp(2rem, 6vw, 5rem) 0 clamp(2.5rem, 4vw, 3.5rem);
 }
 .bandeau p {
   margin: 0;
@@ -54,6 +53,7 @@ body {
   text-underline-offset: 4px;
 }
 h1 {
+  color: var(--vert);
   max-width: 17ch;
   margin: 1.25rem 0 0;
   font: 400 clamp(2.375rem, 1.4rem + 4.2vw, 5rem) / 1.08 var(--font-titre);
@@ -74,7 +74,7 @@ h1 {
 }
 
 .couverture {
-  margin-top: clamp(-9rem, -13vw, -5rem);
+  margin-block-start: 0;
   margin-bottom: 0;
 }
 .couverture img {
@@ -197,7 +197,7 @@ figcaption a {
   align-items: flex-end;
   min-height: 26rem;
   overflow: hidden;
-  background: var(--vert);
+  background: #111413;
   color: var(--ivoire);
 }
 .accueil > img {
@@ -213,7 +213,7 @@ figcaption a {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(to top, var(--vert), rgb(20 80 60 / 0.55), rgb(20 80 60 / 0.1));
+  background: linear-gradient(to top, #111413, rgb(17 20 19 / 0.5), transparent);
 }
 .accueil .wrap {
   width: 100%;

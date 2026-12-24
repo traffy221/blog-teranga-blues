@@ -42,16 +42,13 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f9f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b2a20" },
-  ],
+  themeColor: "#ffffff",
 };
 
 // Applique le choix du lecteur avant le premier affichage (évite un flash de couleur).
 // Dans <body> et non <head> : Netlify insère un commentaire et un saut de ligne dans <head>,
 // ce qui fait échouer l’hydratation de React dès que <head> contient un élément à nous.
-const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
+const themeScript = `try{var t=localStorage.getItem("theme");if(t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
