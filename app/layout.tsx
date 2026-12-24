@@ -49,6 +49,8 @@ export const viewport: Viewport = {
 };
 
 // Applique le choix du lecteur avant le premier affichage (évite un flash de couleur).
+// Dans <body> et non <head> : Netlify insère un commentaire et un saut de ligne dans <head>,
+// ce qui fait échouer l’hydratation de React dès que <head> contient un élément à nous.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -59,10 +61,8 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       data-scroll-behavior="smooth"
       className={`${titre.variable} ${ui.variable} ${lecture.variable}`}
     >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-      </head>
       <body className="flex min-h-svh flex-col">
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <a
           href="#contenu"
           className="key sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:px-5 focus:py-3"
