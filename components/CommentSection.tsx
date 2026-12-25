@@ -77,10 +77,10 @@ export default function CommentSection({ slug }: { slug: string }) {
       >
         <h2 className="title title-md">Une réaction à ce texte ?</h2>
         <p className="mt-3 max-w-[46ch] font-serif text-lg leading-relaxed">
-          Chaque texte est pensé comme une lettre ouverte. Vous pouvez y répondre directement.
+          Dites-moi ce que vous en pensez, même si vous n&apos;êtes pas d&apos;accord.
         </p>
         <Link href="/about#contact" className="lire mt-6 inline-block">
-          Écrire à Traffy
+          M&apos;écrire
         </Link>
       </section>
     );

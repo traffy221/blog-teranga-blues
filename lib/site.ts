@@ -2,9 +2,8 @@ export const site = {
   name: "Téranga Blues",
   url: (process.env.NEXT_PUBLIC_SITE_URL || "https://terangablues.netlify.app").replace(/\/+$/, ""),
   description:
-    "Essais et chroniques sur la société sénégalaise, la jeunesse et l'intime. Écrit à Dakar par Traffy (#221).",
-  author: "Papa Daouda Ndiaye (Traffy)",
-  email: "contact@221blog.com",
+    "Je suis Traffy et j'écris depuis Dakar : le Sénégal d'aujourd'hui, la jeunesse, et les coups de blues dont on parle peu.",
+  author: "Traffy",
   socials: [
     { label: "X / Twitter", href: "https://twitter.com/traffy_c" },
     { label: "Instagram", href: "https://www.instagram.com/traffy_c/" },

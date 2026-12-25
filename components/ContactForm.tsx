@@ -4,7 +4,6 @@ import { useState, type FormEvent } from "react";
 import Field from "@/components/form/Field";
 import Honeypot from "@/components/form/Honeypot";
 import { sendNetlifyForm } from "@/lib/netlify-forms";
-import { site } from "@/lib/site";
 
 export default function ContactForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -39,7 +38,7 @@ export default function ContactForm() {
       <p aria-live="polite" className={status === "error" ? "text-erreur" : "font-semibold"}>
         {status === "success" && "Message envoyé. Merci, je vous réponds dès que possible."}
         {status === "error" &&
-          `Le message n'est pas parti. Réessayez, ou écrivez à ${site.email}.`}
+          "Le message n'est pas parti. Votre texte est toujours là, réessayez dans un instant."}
       </p>
     </form>
   );

@@ -7,8 +7,7 @@ import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "À propos",
-  description:
-    "L'histoire de Téranga Blues (#221) et comment écrire à Papa Daouda Ndiaye (Traffy).",
+  description: "Je suis Traffy. Pourquoi j'écris, d'où vient Téranga Blues et comment m'écrire.",
   alternates: { canonical: "/about" },
 };
 
@@ -17,30 +16,38 @@ export default function AboutPage() {
     <>
       <PageHeader
         title="La chaleur de la Téranga, la lucidité du blues"
-        aside={<p>Un blog d&apos;essais écrit à Dakar par Papa Daouda Ndiaye, dit Traffy.</p>}
+        aside={<p>Moi c&apos;est Traffy. J&apos;écris depuis Dakar.</p>}
       />
       <div className="wrap py-14 md:py-20">
         <div className="grid gap-x-16 gap-y-10 lg:grid-cols-[1.25fr_1fr]">
           <div className="prose lettrine">
             <p>
-              <strong>Téranga Blues</strong>, qui porte l&apos;indicatif <strong>#221</strong>, est
-              né d&apos;un besoin simple : reprendre la parole pour penser notre époque avec
-              sincérité, loin du vacarme et du paraître.
+              Je suis juste un mec du 21e siècle qui subit ce que nous tous subissons, mais à des
+              échelles différentes. Écrire, c&apos;est ce qui me faisait plaisir avant, ce qui me
+              permettait de vivre en étant épanoui. Puis l&apos;envie est partie, sans prévenir.
             </p>
             <p>
-              Les essais publiés ici croisent l&apos;intime et le collectif : les coups de blues
-              qu&apos;on tait trop souvent, l&apos;empathie entre amis, la responsabilité des élites
-              et la manière dont la jeunesse sénégalaise cherche sa voie.
+              J&apos;ai recommencé petit à petit, avec un compte Twitter privé. J&apos;y disais ce
+              que je ressentais et ça m&apos;a beaucoup aidé. En 2022, j&apos;ai publié « Ciel noir
+              », sur la tristesse et les amis qui savent écouter. Après, trois ans d&apos;absence...
+              Je suis revenu avec un nouveau design et un nouveau nom :{" "}
+              <strong>Téranga Blues</strong>.
+            </p>
+            <p>
+              Ici, je parle de ce qu&apos;on vit : les coups de blues, l&apos;empathie, ce truc qui
+              manque à certains. Je parle aussi du Sénégal d&apos;aujourd&apos;hui, de la jeunesse
+              et de ces adultes censés montrer l&apos;exemple.
             </p>
             <blockquote>
               La vie c&apos;est comme un piano, il faut jouer sur les touches blanches comme sur les
               touches noires pour former une belle harmonie.
             </blockquote>
             <p>
-              Chaque texte est pensé comme une lettre ouverte : pas de leçons de morale, mais une
-              invitation à lire lentement, à débattre avec respect et à rester humain.
+              Je n&apos;ai pas de mode d&apos;emploi à donner, et la morale bien-pensante, très peu
+              pour moi. Je dis ce que je pense, sincèrement. Si tu te reconnais dans un texte, tant
+              mieux. Si tu n&apos;es pas d&apos;accord, écris-moi, on en parle.
             </p>
-            <p>Papa Daouda Ndiaye (Traffy), Dakar</p>
+            <p>Traffy</p>
           </div>
           <div>
             <Cover
@@ -70,14 +77,15 @@ export default function AboutPage() {
         <div className="border-y border-line px-[clamp(1.25rem,4vw,4.5rem)] py-14 md:py-24">
           <h3 className="title title-xl text-touche">Téranga</h3>
           <p className="mt-5 max-w-[42ch] font-serif text-xl leading-relaxed">
-            L&apos;hospitalité, en wolof. Accueillir l&apos;autre, l&apos;écouter, lui faire une
-            place. Sept lettres, comme les sept touches blanches d&apos;une octave.
+            C&apos;est l&apos;hospitalité, en wolof. Ouvrir sa porte, écouter l&apos;autre et se
+            mettre à sa place. Sept lettres, comme les sept touches blanches du piano.
           </p>
         </div>
         <div className="bg-ebene px-[clamp(1.25rem,4vw,4.5rem)] py-14 text-ivoire md:py-24">
           <h3 className="title title-xl text-mangue">Blues</h3>
           <p className="mt-5 max-w-[36ch] font-serif text-xl leading-relaxed">
-            Ce qui pèse et qu&apos;on finit par dire. Cinq lettres, comme les cinq touches noires.
+            C&apos;est ce qui pèse et qu&apos;on n&apos;arrive pas toujours à dire. Cinq lettres,
+            comme les cinq touches noires.
           </p>
           <p className="mt-6">
             <Link
@@ -93,10 +101,10 @@ export default function AboutPage() {
       <section id="contact" className="border-t border-line bg-raised">
         <div className="wrap grid gap-x-16 gap-y-8 py-14 md:py-20 lg:grid-cols-[1fr_1.25fr]">
           <div>
-            <h2 className="title title-lg">Écrire à l&apos;auteur</h2>
+            <h2 className="title title-lg">M&apos;écrire</h2>
             <p className="mt-4 max-w-[40ch] font-serif text-lg leading-relaxed">
-              Une réaction à un texte, une idée, une envie d&apos;échanger ? Votre message arrive
-              directement chez Traffy.
+              Un texte t&apos;a parlé, tu n&apos;es pas d&apos;accord, ou tu as juste besoin de
+              discuter ? Écris-moi, c&apos;est moi qui lis les messages.
             </p>
           </div>
           <ContactForm />

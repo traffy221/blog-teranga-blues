@@ -121,18 +121,18 @@ export default async function HomePage() {
 
       <section className="wrap grid gap-x-16 gap-y-14 py-16 md:py-28 lg:grid-cols-[1.5fr_1fr]">
         <div>
-          <h2 className="mb-6 text-lg font-semibold">Ce dont on parle ici</h2>
+          <h2 className="mb-6 text-lg font-semibold">De quoi je parle</h2>
           <Themes />
         </div>
         <div className="border-t-8 border-mangue pt-6 lg:self-start">
-          <h2 className="text-lg font-semibold">Qui écrit</h2>
+          <h2 className="text-lg font-semibold">Qui je suis</h2>
           <p className="mt-4 font-serif text-xl leading-relaxed">
-            Papa Daouda Ndiaye, dit Traffy. Tout est parti d&apos;un compte Twitter privé, pour dire
-            ce qu&apos;on ressent quand on n&apos;arrive pas à en parler. Le blog a pris la suite.
+            Moi c&apos;est Traffy. J&apos;ai commencé avec un compte Twitter privé, pour dire ce que
+            je ressentais, et ça m&apos;a beaucoup aidé. Le blog, c&apos;est la suite.
           </p>
           <p className="mt-5">
             <Link href="/about" className="link font-semibold">
-              Lire l&apos;histoire du blog
+              Lire mon histoire
             </Link>
           </p>
         </div>

@@ -5,7 +5,7 @@ const links = [
   { label: "Textes", href: "/blog" },
   { label: "Rubriques", href: "/categories" },
   { label: "À propos", href: "/about" },
-  { label: "Écrire à l'auteur", href: "/about#contact" },
+  { label: "M'écrire", href: "/about#contact" },
 ];
 
 const item = "inline-flex min-h-9 items-center underline-offset-4 hover:underline";
@@ -51,7 +51,7 @@ export default function Footer() {
         Téranga <span className="text-mangue">Blues</span>
       </p>
       <div className="wrap flex flex-wrap justify-between gap-x-8 gap-y-2 pb-10 pt-4 text-sm text-soft">
-        <p>© {new Date().getFullYear()} Papa Daouda Ndiaye, Dakar</p>
+        <p>© {new Date().getFullYear()} Traffy, Dakar</p>
         <p className="flex gap-6">
           <Link href="/privacy" className="underline-offset-4 hover:underline">
             Confidentialité

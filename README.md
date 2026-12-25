@@ -1,6 +1,6 @@
-# Téranga Blues (#221)
+# Téranga Blues
 
-Blog d'essais et de chroniques écrit à Dakar par Papa Daouda Ndiaye (Traffy).
+Blog d'essais et de chroniques écrit à Dakar par Traffy.
 
 TÉRANGA a 7 lettres et BLUES en a 5 : les 7 touches blanches et les 5 touches noires d'une octave. Tout le design part de là.
 

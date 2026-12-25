@@ -26,8 +26,8 @@ export default function NewsletterForm() {
         <h2 className="title title-xl max-w-[15ch]">Le prochain texte, par email</h2>
         <form onSubmit={handleSubmit}>
           <p className="mb-7 max-w-[40ch] font-serif text-xl leading-relaxed">
-            Traffy publie quand il y a quelque chose à dire. Un message ce jour-là, rien
-            d&apos;autre.
+            J&apos;écris quand j&apos;ai quelque chose à dire. Ce jour-là je vous envoie un message,
+            rien d&apos;autre.
           </p>
           <Honeypot name="bot-field" />
           <label htmlFor="newsletter-email" className="mb-2 block font-semibold">
